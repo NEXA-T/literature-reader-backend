@@ -34,7 +34,7 @@ async def generate_image(payload: GenerateImageRequest) -> GenerateImageResponse
     start_time = time.perf_counter()
     logger.info(f"Starting GigaChat generation for prompt: '{final_prompt[:30]}...'")
 
-    async with ImageGenerationClient(provider, max_wait=40.0) as client:
+    async with ImageGenerationClient(provider, max_wait=50.0) as client:
         result = await client.generate(final_prompt)
 
     duration_ms = (time.perf_counter() - start_time) * 1000

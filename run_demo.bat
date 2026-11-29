@@ -11,9 +11,10 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-where ngrok >nul 2>&1
-if errorlevel 1 (
-    echo [ERROR] ngrok не найден в PATH. Установи: winget install ngrok.ngrok
+
+if not exist "%~dp0ngrok.exe" (
+    echo [ERROR] ngrok.exe не найден в папке проекта.
+    echo         Скопируй ngrok.exe в папку literature-reader-backend.
     pause
     exit /b 1
 )
@@ -32,7 +33,7 @@ timeout /t 10 /nobreak >nul
 
 REM 3. Запуск ngrok в отдельном окне
 echo [3/3] Запускаю ngrok-туннель...
-start "ngrok tunnel" cmd /c "ngrok http --url=john-fiber-reuse.ngrok-free.dev 8000"
+start "ngrok tunnel" cmd /c ""%~dp0ngrok.exe" http --url=john-fiber-reuse.ngrok-free.dev 8000"
 
 REM 4. Ждём, пока ngrok поднимется, и достаём URL из его локального API
 echo Ожидаю ngrok API...
