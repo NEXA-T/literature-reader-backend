@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from loguru import logger
 from app.schemas.generate_image import GenerateImageRequest, GenerateImageResponse

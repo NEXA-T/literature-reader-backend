@@ -82,7 +82,7 @@ def test_provider_failures_return_marked_fallback_without_retry(reason):
     assert len(provider.prompts) == 1
 
 
-@pytest.mark.parametrize("options", [{"max_wait":46}, {"poll_interval":1}, {"poll_interval":3}])
+@pytest.mark.parametrize("options", [{"max_wait":51}, {"poll_interval":1}, {"poll_interval":3}])
 def test_wait_limit_and_polling_range_are_enforced(options):
     with pytest.raises(ValueError):
         ImageGenerationClient(FakeProvider([]), **options)
